@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0d0d0e">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="fil">
+  <title>fil</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icon-180.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<!-- Écran d'arrivée -->
+<main id="join" class="screen hidden">
+  <div class="join-box">
+    <h1 class="wordmark">fil</h1>
+    <p class="tagline">Une conversation à la fois.</p>
+    <form id="join-form" autocomplete="off">
+      <label for="join-name">Comment on t'appelle ?</label>
+      <input id="join-name" maxlength="30" placeholder="Ton prénom ou pseudo" required>
+      <button type="submit" class="btn primary">Entrer</button>
+      <p id="join-error" class="error"></p>
+    </form>
+  </div>
+</main>
+
+<!-- Application -->
+<div id="app" class="app hidden">
+  <aside class="sidebar">
+    <header class="side-head">
+      <span class="wordmark small">fil</span>
+      <div class="side-actions">
+        <button id="btn-add" class="icon-btn" aria-label="Ajouter quelqu'un" title="Ajouter quelqu'un">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+        <button id="btn-me" class="icon-btn" aria-label="Mon profil" title="Mon profil">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></svg>
+        </button>
+      </div>
+    </header>
+    <ul id="contact-list" class="contact-list"></ul>
+    <div id="empty-list" class="empty hidden">
+      <p>Personne ici pour l'instant.</p>
+      <p class="muted">Donne ton code à quelqu'un, ou ajoute le sien avec <strong>+</strong>.</p>
+    </div>
+  </aside>
+
+  <section class="chat">
+    <div id="chat-empty" class="chat-empty">
+      <span class="wordmark big">fil</span>
+    </div>
+    <div id="chat-view" class="chat-view hidden">
+      <header class="chat-head">
+        <button id="btn-back" class="icon-btn back" aria-label="Retour">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <div id="chat-avatar" class="avatar"></div>
+        <div id="chat-name" class="chat-name"></div>
+      </header>
+      <div id="messages" class="messages"></div>
+      <form id="composer" class="composer" autocomplete="off">
+        <textarea id="input" rows="1" maxlength="2000" placeholder="Écrire un message" enterkeyhint="send"></textarea>
+        <button type="submit" class="send" aria-label="Envoyer">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+        </button>
+      </form>
+    </div>
+  </section>
+</div>
+
+<!-- Ajouter quelqu'un -->
+<dialog id="dlg-add">
+  <form method="dialog" id="add-form" autocomplete="off">
+    <h2>Ajouter quelqu'un</h2>
+    <p class="muted">Entre son code à 8 caractères.</p>
+    <input id="add-code" placeholder="XXXX-XXXX" maxlength="9" autocapitalize="characters" spellcheck="false">
+    <p id="add-error" class="error"></p>
+    <div class="dlg-actions">
+      <button type="button" class="btn ghost" data-close>Annuler</button>
+      <button type="submit" class="btn primary">Ajouter</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Profil -->
+<dialog id="dlg-me">
+  <div class="dlg-body">
+    <h2>Mon profil</h2>
+    <p class="muted">Ton code, à donner pour qu'on t'ajoute.</p>
+    <div class="code-row">
+      <span id="my-code" class="code"></span>
+      <button id="btn-copy" class="btn ghost small">Copier</button>
+    </div>
+    <label for="my-name" class="lbl">Nom</label>
+    <input id="my-name" maxlength="30">
+    <div id="notif-block" class="notif-block">
+      <p id="notif-status" class="muted"></p>
+      <button id="btn-notif" class="btn ghost">Activer les notifications</button>
+    </div>
+    <div class="dlg-actions">
+      <button id="btn-logout" class="btn ghost danger">Se déconnecter</button>
+      <button id="btn-save-me" class="btn primary">Fermer</button>
+    </div>
+  </div>
+</dialog>
+
+<div id="toast" class="toast hidden"></div>
+<script src="/app.js"></script>
+</body>
+</html>
