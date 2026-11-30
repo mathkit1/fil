@@ -284,11 +284,16 @@ app.post('/api/push/unsubscribe', auth, wrap(async (req, res) => {
   res.json({ ok: true });
 }));
 
-app.use(express.static(path.join(__dirname, 'public'), {
-  setHeaders(res, p) {
-    if (p.endsWith('sw.js')) res.setHeader('Cache-Control', 'no-cache');
-  },
-}));
+// Fichiers publics à la racine : seule cette liste est servie (le reste, comme server.js, reste privé)
+const PUBLIC_FILES = ['index.html', 'style.css', 'app.js', 'sw.js', 'manifest.webmanifest', 'icon.svg', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
+for (const f of PUBLIC_FILES) {
+  const send = (req, res) => {
+    if (f === 'sw.js') res.setHeader('Cache-Control', 'no-cache');
+    res.sendFile(path.join(__dirname, f));
+  };
+  app.get('/' + f, send);
+  if (f === 'index.html') app.get('/', send);
+}
 
 /* ---------- WebSocket ---------- */
 const server = http.createServer(app);
